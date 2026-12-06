@@ -85,6 +85,18 @@ project(":sdk:server").projectDir = file("light-sdk/sdk/server")
 include(":sdk:emulator")
 project(":sdk:emulator").projectDir = file("light-sdk/sdk/emulator")
 
+include(":sdk:digest")
+project(":sdk:digest").projectDir = file("light-sdk/sdk/digest")
+
+include(":sdk:trust")
+project(":sdk:trust").projectDir = file("light-sdk/sdk/trust")
+
+include(":sdk:trust-apksig")
+project(":sdk:trust-apksig").projectDir = file("light-sdk/sdk/trust-apksig")
+
+include(":sdk:trust-android-validation")
+project(":sdk:trust-android-validation").projectDir = file("light-sdk/sdk/trust-android-validation")
+
 project(":sdk").projectDir = file("light-sdk/sdk")
 
 include(":tool")
