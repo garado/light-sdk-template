@@ -14,7 +14,6 @@ An opinionated template for developing apps with the Light SDK.
     - **CI:** `:tool:assembleDebug`, `:tool:test` on every push/PR to main
     - **Nightly SDK update check:** Dependabot checks the `light-sdk` submodule daily, opening/updating a PR when there's a new commit.
     - **Releases:** pushing a `v*` tag (e.g. `v0.2.0`) builds a signed release APK and creates a GitHub Release with it attached.
-    - **Template propagation (TODO):** Each child repo will keep `light-sdk-template` as a remote; GH action will check it nightly.
 
 ## Getting started
 
@@ -85,61 +84,12 @@ chmod +x scripts/new-project.sh
 cp $LIGHT_SDK_TEMPLATE_PATH/LICENSE .
 ```
 
-### Pulling in light-sdk-template updates
-There is no automatic way to pull changes from the template into your repo after you've already made the repo. This is my process for it.
+Then:
 
 ```sh
-# One-time setup
-git remote add template git@github.com:garado/light-sdk-template.git
+# Run interactive project setup script (auto-renames files to match your chosen package name, etc.)
+./scripts/new-project.sh
 
-# Pull in template improvements
-git fetch template
-git merge template/main --allow-unrelated-histories
-
-# This will conflict on files meant to stay project-specific
-# TODO Add script to autoresolve
+# Build
+./gradlew :tool:installDebug
 ```
-
-## SDK summary
-For personal reference
-- Components
-    - **Layout/Nav:**
-        - `LightTopBar`
-        - `LightBottomBar` (up to 5 icons, or 3 if mixing in text)
-        - `LightFullscreenModal`
-        - `LightScrollView`
-        - `LightGrid` (spacing constants)
-        - `LightModalManager`: transient overlays, timeout/dismiss
-    - **Text:**
-        - `LightText` (variants: Title, Subtitle, Heading, Subheading, Copy, Button, Paragraph, ParagraphWide, Detail, Fine, Superfine, Micro)
-        - `LightFont`
-    - **Input:**
-        - `LightTextField` (read-only, opens editor on tap)
-        - `LightTextInputEditor`
-        - `LightEmbeddedLp3Keyboard`
-        - `LightKeyHandler`: hardware key event forwarding (down/up/multiple)
-    - **Icons/media:**
-        - `LightIcon` / `LightIcons` (full icon set)
-        - `LightQrCodeScanner`
-        - `LightProgressBar`
-    - **Audio:**
-        - `LightAudio` (factory off `SealedLightActivity`): handles foreground audio focus internally
-        - `LightAudioPlayer`
-        - `LightAudioRecorder`
-        - `LightAudioCapture`
-        - `LightAudioVoice`
-    - **Interaction/theming:**
-        - `lightClickable` (no press ripple)
-        - `LightTheme` / `LightThemeColors` / `LightThemeController` / `LightThemeTokens`
-- Permissions
-    - `INTERNET`
-    - `ACCESS_NETWORK_STATE`
-    - `WAKE_LOCK`
-    - `VIBRATE`
-    - `POST_NOTIFICATIONS`
-    - `CAMERA`
-    - `RECORD_AUDIO`
-    - `READ_MEDIA_AUDIO`
-    - `ACCESS_FINE_LOCATION`
-    - `ACCESS_COARSE_LOCATION`
-    - `NFC`
